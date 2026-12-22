@@ -1,0 +1,92 @@
+/* Lantern Reef Grand Prix — page frame, HUD cards and overlays. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #17233f; }
+body {
+  display: grid; place-items: center; min-height: 100vh; overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; color: #fff7e6;
+}
+#stage {
+  position: relative; width: min(100vw, 160vh); aspect-ratio: 8 / 5;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55); background: #2b4a73;
+}
+#game-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hud-card, #hud-item, #hud-standings, #speedometer {
+  position: absolute; z-index: 4; border: 2px solid rgba(255, 214, 140, .75);
+  background: rgba(18, 27, 52, .78); border-radius: 14px; backdrop-filter: blur(3px);
+}
+#hud-top { position: absolute; z-index: 4; top: 14px; left: 16px; display: flex; gap: 10px; }
+.hud-card { position: relative; min-width: 104px; padding: 7px 12px 8px; text-align: center; }
+.hud-label { display: block; font-size: 11px; letter-spacing: .18em; color: #ffd68c; font-weight: 700; }
+.hud-card strong { font-size: 30px; line-height: 1.05; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+#hud-pos strong { color: #8ef2d2; }
+#hud-item { top: 14px; right: 16px; width: 168px; padding: 8px 10px 10px; text-align: center; }
+#item-icon {
+  width: 62px; height: 62px; margin: 4px auto 2px; display: grid; place-items: center;
+  font-size: 38px; border-radius: 16px; background: linear-gradient(160deg, #ffe9ad, #ff9d5c);
+  border: 3px solid #fff3cf; color: #5b2b12;
+}
+#item-name { font-size: 14px; line-height: 1.15; display: block; min-height: 32px; }
+#hud-standings { left: 16px; top: 112px; width: 178px; padding: 8px 12px 10px; }
+#hud-standings h2 { margin: 0 0 5px; font-size: 13px; letter-spacing: .14em; color: #ffd68c; }
+#standings-list { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; }
+#standings-list li { display: flex; gap: 7px; align-items: center; white-space: nowrap; }
+#standings-list .dot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #fff; flex: none; }
+#standings-list .you { color: #8ef2d2; font-weight: 800; }
+#minimap {
+  position: absolute; z-index: 4; right: 16px; bottom: 16px; width: 220px; height: 168px;
+  border: 2px solid rgba(255, 214, 140, .75); border-radius: 14px; background: rgba(18, 27, 52, .72);
+}
+#speedometer { left: 16px; bottom: 16px; padding: 6px 14px; }
+#speedometer strong { font-size: 34px; color: #8ef2d2; }
+#speedometer span { margin-left: 5px; color: #ffd68c; font-weight: 700; }
+#banner {
+  position: absolute; z-index: 6; inset: 0; display: grid; place-items: center; pointer-events: none;
+  font-size: 118px; font-weight: 900; letter-spacing: .02em; color: #fff3cf;
+  text-shadow: 0 6px 0 #b84a2b, 0 14px 34px rgba(0,0,0,.55);
+}
+#toast {
+  position: absolute; z-index: 6; left: 50%; bottom: 96px; transform: translateX(-50%);
+  padding: 9px 20px; border-radius: 999px; background: rgba(18, 27, 52, .86);
+  border: 2px solid #ffd68c; font-size: 21px; font-weight: 800; white-space: nowrap;
+}
+#title-screen, #results-screen, #pause-screen {
+  position: absolute; z-index: 8; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 30px;
+  background: linear-gradient(180deg, rgba(23, 25, 64, .18), rgba(23, 25, 64, .62));
+}
+#results-screen, #pause-screen { background: rgba(18, 24, 52, .58); }
+[hidden] { display: none !important; }
+.eyebrow { letter-spacing: .34em; font-weight: 800; color: #ffd68c; margin: 0; }
+#title-screen h1 {
+  margin: 6px 0 8px; font-size: 82px; line-height: .95; color: #fff3cf;
+  text-shadow: 0 5px 0 #b84a2b, 0 16px 38px rgba(0,0,0,.6);
+}
+.tagline { max-width: 620px; font-size: 20px; margin: 0 0 18px; text-shadow: 0 2px 8px #000; }
+button {
+  font: inherit; font-size: 24px; font-weight: 900; letter-spacing: .06em; cursor: pointer;
+  color: #4a2408; background: linear-gradient(180deg, #ffe9ad, #ffab52);
+  border: 3px solid #fff3cf; border-radius: 999px; padding: 13px 42px;
+  box-shadow: 0 7px 0 #b84a2b, 0 14px 28px rgba(0,0,0,.45);
+}
+button:hover { filter: brightness(1.07); transform: translateY(-1px); }
+button:active { transform: translateY(4px); box-shadow: 0 3px 0 #b84a2b; }
+#controls-card {
+  margin-top: 20px; padding: 12px 22px; border-radius: 16px; font-size: 16px; line-height: 1.5;
+  background: rgba(18, 27, 52, .82); border: 2px solid rgba(255, 214, 140, .7);
+}
+#controls-card p { margin: 2px 0; }
+#results-screen h2, #pause-screen h2 { font-size: 56px; margin: 4px 0 14px; color: #fff3cf; text-shadow: 0 4px 0 #b84a2b; }
+#results-table {
+  border-collapse: collapse; margin-bottom: 20px; font-size: 20px; min-width: 430px;
+  background: rgba(18, 27, 52, .88); border: 2px solid #ffd68c; border-radius: 14px; overflow: hidden;
+}
+#results-table td { padding: 7px 16px; text-align: left; }
+#results-table tr.you td { color: #8ef2d2; font-weight: 900; }
+#pause-screen button { margin: 7px; }
+#hud-pos.leading strong { color: #ffd93b; }
+@media (max-width: 900px) {
+  .hud-card { min-width: 78px; }
+  .hud-card strong { font-size: 22px; }
+  #hud-standings { display: none; }
+  #title-screen h1 { font-size: 52px; }
+}
